@@ -1,0 +1,158 @@
+:root{color-scheme:dark;--ink:#e6f1ff;--line:#ffffff1a;--a:#38e1ff;--b:#8b7bff}
+*{box-sizing:border-box}html,body{height:100%}
+body{margin:0;display:flex;flex-direction:column;padding:0 max(0px,calc(50% - 380px));color:var(--ink);font:15px/1.6 Inter,system-ui,sans-serif;background:radial-gradient(circle at 50% -10%,#1b2a6b,transparent 55%),radial-gradient(circle at 90% 100%,#10455a,transparent 45%),#05070f}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;background:linear-gradient(var(--line) 1px,transparent 1px) 0 0/44px 44px,linear-gradient(90deg,var(--line) 1px,transparent 1px) 0 0/44px 44px;opacity:.35;mask-image:radial-gradient(ellipse at top,#000,transparent 75%)}
+header{position:relative;border-bottom:1px solid var(--line)}
+header::after{content:"";position:absolute;bottom:-1px;left:20%;right:20%;height:1px;background:linear-gradient(90deg,transparent,var(--a),var(--b),transparent)}
+#chat{flex:1;overflow:auto;padding:24px 16px;position:relative}
+.m{width:fit-content;max-width:90%;margin:0 0 14px;padding:12px 18px;white-space:pre-line;border-radius:4px 18px 18px 18px;background:#ffffff0b;border:1px solid var(--line);backdrop-filter:blur(14px);animation:up .4s both}
+.me{margin-left:auto;border-radius:18px 4px 18px 18px;background:linear-gradient(135deg,#1673a8,#5546c9);border:0;color:#fff}
+.dots{color:var(--a);animation:blink .6s infinite alternate}
+form{display:flex;gap:8px;margin:12px;padding:6px;border-radius:999px;background:#ffffff0d;border:1px solid var(--line);position:relative}
+form:focus-within{border-color:var(--a);box-shadow:0 0 28px #38e1ff40}
+input{flex:1;min-width:0;border:0;outline:0;background:none;color:var(--ink);font:inherit;padding:8px 16px}
+button{border:0;border-radius:999px;padding:10px 24px;font:600 1rem system-ui,sans-serif;color:#041018;background:linear-gradient(135deg,var(--a),var(--b));cursor:pointer;transition:transform .2s,box-shadow .2s}
+button:hover{transform:translateY(-1px);box-shadow:0 0 22px #38e1ff80}
+button:focus-visible{outline:2px solid #fff;outline-offset:2px}
+#splash{position:fixed;inset:0;z-index:9;display:grid;place-content:center;justify-items:center;background:radial-gradient(circle at 50% 40%,#0d1a3d,#05070f 70%);animation:bye .7s 5.2s forwards}
+@keyframes bye{to{opacity:0;visibility:hidden}}
+@keyframes up{from{opacity:0;transform:translateY(12px)}}
+@keyframes blink{to{opacity:.25}}
+
+.robot-scene{position:relative;display:flex;justify-content:center;align-items:flex-end;filter:drop-shadow(0 18px 30px #38e1ff44)}
+.robot-svg{width:300px;height:340px;display:block;overflow:visible;animation:robotIdle 4s ease-in-out infinite;transform-origin:50% 100%}
+@keyframes robotIdle{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}
+.splash-wrap{display:flex;flex-direction:column;align-items:center;gap:10px;animation:pop .8s cubic-bezier(.2,1.4,.4,1) both}
+@keyframes pop{from{opacity:0;transform:scale(.6) translateY(20px)}to{opacity:1;transform:scale(1)}}
+.hdr{display:flex;align-items:center;justify-content:center;gap:14px;height:100%;padding:0 12px}
+.hdr .robot-svg{width:88px;height:100px}
+.hdr .wordmark{font-size:20px;margin-top:0}
+.hdr .wordmark small{font-size:8px;letter-spacing:2px}
+
+/* ===== UNIFIED 4s LOOP ===== */
+.arm-r, .elbow-r, .wrist-r, .spoon, .mouth, .mouth-bars, .core, .food-item, .bite-on-spoon{
+  animation-duration:4s;
+  animation-iteration-count:infinite;
+  animation-timing-function:ease-in-out;
+}
+
+.head-group{transform-origin:150px 130px;animation:headScan 6s ease-in-out infinite}
+@keyframes headScan{0%,100%{transform:rotate(-2deg)}25%{transform:rotate(2deg)}50%{transform:rotate(-1deg)}75%{transform:rotate(2.5deg)}}
+.eyes{transform-origin:150px 83px;animation:eyeScan 6s ease-in-out infinite}
+@keyframes eyeScan{0%,100%{transform:translateX(0)}20%{transform:translateX(-3px)}40%{transform:translateX(3px)}60%{transform:translateX(-2px)}80%{transform:translateX(2px)}}
+.visor-scan{animation:visorScan 2.5s linear infinite}
+@keyframes visorScan{0%{transform:translateY(0);opacity:.8}100%{transform:translateY(34px);opacity:0}}
+.antenna-dot{transform-origin:150px 22px;animation:antPing 1.8s ease-in-out infinite}
+@keyframes antPing{0%,100%{opacity:.5;transform:scale(.85)}50%{opacity:1;transform:scale(1.35)}}
+.arm-l{transform-origin:102px 150px;animation:armL 4s ease-in-out infinite}
+@keyframes armL{0%,100%{transform:rotate(-4deg)}50%{transform:rotate(-12deg)}}
+
+/* RIGHT ARM: true vertical eat path */
+.arm-r{transform-origin:198px 150px;animation-name:armR}
+@keyframes armR{
+  0%,100%{transform:rotate(0)}
+  12%{transform:rotate(0)}
+  24%{transform:rotate(-2deg)}
+  36%{transform:rotate(-2deg)}
+  52%{transform:rotate(2deg)}
+  64%{transform:rotate(2deg)}
+  78%{transform:rotate(0)}
+}
+.elbow-r{transform-origin:198px 198px;animation-name:elbowR}
+@keyframes elbowR{
+  0%,100%{transform:rotate(0)}
+  12%{transform:rotate(4deg)}
+  24%{transform:rotate(28deg)}
+  36%{transform:rotate(28deg)}
+  52%{transform:rotate(-8deg)}
+  64%{transform:rotate(-14deg)}
+  78%{transform:rotate(-4deg)}
+}
+.wrist-r{transform-origin:198px 234px;animation-name:wristR}
+@keyframes wristR{
+  0%,100%{transform:rotate(0)}
+  12%{transform:rotate(-4deg)}
+  24%{transform:rotate(-22deg)}
+  36%{transform:rotate(-22deg)}
+  52%{transform:rotate(-4deg)}
+  64%{transform:rotate(2deg)}
+  78%{transform:rotate(0)}
+}
+.spoon{transform-origin:198px 234px;animation-name:spoonR}
+@keyframes spoonR{
+  0%,100%{transform:rotate(0)}
+  24%{transform:rotate(-6deg)}
+  36%{transform:rotate(-6deg)}
+  64%{transform:rotate(-4deg)}
+}
+.bite-on-spoon{transform-box:fill-box;transform-origin:center;animation-name:biteOn}
+@keyframes biteOn{
+  0%,22%{opacity:0;transform:scale(.3)}
+  30%,58%{opacity:1;transform:scale(1)}
+  64%,100%{opacity:0;transform:scale(.3)}
+}
+.mouth{transform-origin:150px 113px;animation-name:mouthChew}
+@keyframes mouthChew{
+  0%,48%{transform:scaleY(1)}
+  54%,66%{transform:scaleY(2.4)}
+  74%{transform:scaleY(1.3)}
+  82%,100%{transform:scaleY(1)}
+}
+.mouth-bars{transform-origin:150px 113px;animation-name:mouthBars}
+@keyframes mouthBars{
+  0%,52%{opacity:.85}
+  54%,66%{opacity:.2}
+  74%,100%{opacity:.85}
+}
+.core{transform-origin:150px 181px;animation-name:corePulse}
+@keyframes corePulse{
+  0%,100%{opacity:.55;transform:scale(.94)}
+  25%{opacity:1;transform:scale(1.08)}
+  50%{opacity:.7;transform:scale(.97)}
+  60%{opacity:1;transform:scale(1.14)}
+  80%{opacity:.65;transform:scale(.96)}
+}
+.scanline{animation:scanMove 1.4s linear infinite}
+.scanline.s2{animation-delay:.4s}
+.scanline.s3{animation-delay:.8s}
+@keyframes scanMove{0%{transform:translateY(0);opacity:.5}100%{transform:translateY(30px);opacity:0}}
+
+.food-item{transform-box:fill-box;transform-origin:center}
+.f-egg1{animation-name:eat1}
+@keyframes eat1{0%,22%{opacity:1;transform:scale(1)}30%,100%{opacity:0;transform:scale(.4) translateY(-6px)}}
+.f-tomato{animation-name:eat2}
+@keyframes eat2{0%,30%{opacity:1;transform:scale(1)}38%,100%{opacity:0;transform:scale(.4) translateY(-6px)}}
+.f-carrot{animation-name:eat3}
+@keyframes eat3{0%,38%{opacity:1;transform:scale(1)}46%,100%{opacity:0;transform:scale(.4) translateY(-6px)}}
+.f-egg2{animation-name:eat4}
+@keyframes eat4{0%,46%{opacity:1;transform:scale(1)}54%,100%{opacity:0;transform:scale(.4) translateY(-6px)}}
+.f-greens{animation-name:eat5}
+@keyframes eat5{0%,54%{opacity:1;transform:scale(1)}62%,100%{opacity:0;transform:scale(.4) translateY(-6px)}}
+.f-dal{animation-name:eat6}
+@keyframes eat6{0%,62%{opacity:1;transform:scale(1)}72%,100%{opacity:0;transform:scale(.4) translateY(-6px)}}
+.f-rice{animation-name:eat7}
+@keyframes eat7{0%,72%{opacity:1;transform:scale(1)}84%,100%{opacity:0;transform:scale(.4) translateY(-6px)}}
+
+.steam-group path{animation:steamRise 2.4s ease-in-out infinite}
+.steam-group path:nth-child(2){animation-delay:.5s}
+.steam-group path:nth-child(3){animation-delay:1s}
+@keyframes steamRise{0%,100%{opacity:0;transform:translateY(6px)}40%{opacity:.7;transform:translateY(-6px)}70%{opacity:.4;transform:translateY(-12px)}}
+
+.holo-group{transform-origin:65px 127px;animation:holoFloat 4s ease-in-out infinite}
+@keyframes holoFloat{0%,100%{transform:translateY(0);opacity:.95}50%{transform:translateY(-3px);opacity:1}}
+.bar{transform-box:fill-box;transform-origin:50% 100%}
+.bar-p{animation:barP 4s ease-in-out infinite}
+.bar-c{animation:barC 4s ease-in-out infinite}
+.bar-f{animation:barF 4s ease-in-out infinite}
+@keyframes barP{0%,100%{transform:scaleY(.4)}50%{transform:scaleY(1)}}
+@keyframes barC{0%,100%{transform:scaleY(.7)}40%{transform:scaleY(1)}70%{transform:scaleY(.55)}}
+@keyframes barF{0%,100%{transform:scaleY(.5)}30%{transform:scaleY(1)}60%{transform:scaleY(.65)}}
+.tether{animation:tetherPulse 2s ease-in-out infinite}
+@keyframes tetherPulse{0%,100%{opacity:.4}50%{opacity:.9}}
+
+.wordmark{font-family:'Baloo 2',cursive;font-weight:800;font-size:30px;letter-spacing:.5px;background:linear-gradient(90deg,#38e1ff,#8b7bff,#5dffb0,#38e1ff);background-size:300% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 5s linear infinite;text-align:center;margin-top:10px}
+@keyframes shine{to{background-position:300% 0}}
+.wordmark small{display:block;font-family:Inter,system-ui,sans-serif;font-weight:600;font-size:11px;letter-spacing:3px;color:#9fb6d6;margin-top:2px;-webkit-text-fill-color:#9fb6d6}
+.splash-wrap .wordmark{font-size:42px}
+
+@media(prefers-reduced-motion:reduce){*{animation-duration:.01s!important;animation-iteration-count:1!important}#splash{animation-delay:1s}}
